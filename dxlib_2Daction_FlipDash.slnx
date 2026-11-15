@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="dxlib_2Daction_FlipDash/dxlib_2Daction_FlipDash.vcxproj" Id="f49f4ff9-8c83-4d36-8084-620da711a2f9" />
+  <Project Path="GameServer/GameServer.csproj" Id="ab23ffa0-da6f-4ac5-9717-269a2590e187" />
+  <Project Path="TestClient/TestClient.csproj" Id="5ed9ae38-5d7e-46e7-b246-86ee39b6b7cd" />
+</Solution>

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="GenerateSounds.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\PlayerInputSender.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Character\Enemy\EnemySynchronizer.cpp" />
+    <ClCompile Include="Src\Camera\Camera.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Character\Enemy\EnemyCharacter.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Character\Enemy\EnemyGhostCharacter.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Character\Enemy\EnemySlimeCharacter.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Character\Enemy\EnemySpawner.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Character\Player\PlayerAnimationComponent.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Character\Player\PlayerHpUI.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Character\Player\PlayerMovementController.cpp" />
+    <ClCompile Include="Src\Collider\AabbCollider.cpp" />
+    <ClCompile Include="Src\Collider\CircleCollider.cpp" />
+    <ClCompile Include="Src\Input\InputHandler.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Character\Animation\SpriteAnimation.cpp" />
+    <ClCompile Include="Src\Collider\CollisionHelper.cpp" />
+    <ClCompile Include="Src\Collider\MapCollider.cpp" />
+    <ClCompile Include="Src\Collider\ObbCollider.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Map\GoalObject.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Map\MapGenerator.cpp" />
+    <ClCompile Include="Src\Network\NetworkClient.cpp" />
+    <ClCompile Include="Src\Network\RemotePlayerRenderer.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\BattleScene.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Character\Player\PlayerCharacter.cpp" />
+    <ClCompile Include="Src\main.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Map\Map.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Map\MapLayers.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\Character\Enemy\HostEnemySynchronizer.cpp" />
+    <ClCompile Include="Src\Scene\MultiScene\RemotePlayerManager.cpp" />
+    <ClCompile Include="Src\Scene\BattleScene\StompHandler.cpp" />
+    <ClCompile Include="Src\Scene\GameClearScene.cpp" />
+<ClCompile Include="Src\Scene\MultiScene\MultiMenuScene.cpp" />
+    <ClCompile Include="Src\Scene\SceneChange.cpp" />
+    <ClCompile Include="Src\Scene\TitleScene.cpp" />
+    <ClCompile Include="Src\ScreenSizeManager.cpp" />
+    <ClCompile Include="Src\ResourceArchive.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Src\Scene\BattleScene\Character\Enemy\EnemySynchronizer.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Animation\AnimationController.h" />
+    <ClInclude Include="Src\Camera\Camera.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Enemy\EnemyAnimState.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Enemy\EnemyCharacter.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Enemy\EnemyGhostCharacter.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Enemy\EnemySlimeCharacter.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Enemy\EnemySpawner.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Player\GravityDirection.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Player\PlayerAnimationComponent.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Player\PlayerAnimState.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Player\PlayerHpUI.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Player\PlayerMovementController.h" />
+    <ClInclude Include="Src\Collider\AabbCollider.h" />
+    <ClInclude Include="Src\Collider\CircleCollider.h" />
+    <ClInclude Include="Src\Collider\CollisionHelper.h" />
+    <ClInclude Include="Src\Collider\ICollider.h" />
+    <ClInclude Include="Src\Collider\MapCollider.h" />
+    <ClInclude Include="Src\Collider\ObbCollider.h" />
+    <ClInclude Include="Src\Collider\Vecter2.h" />
+    <ClInclude Include="Src\DrawInterface\IDrawable.h" />
+    <ClInclude Include="Src\DrawInterface\DrawableList.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Map\GoalObject.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Map\MapGenerator.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Map\StageInformation.h" />
+    <ClInclude Include="Src\Input\InputHandler.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Animation\SpriteAnimation.h" />
+    <ClInclude Include="Src\Network\NetworkClient.h" />
+    <ClInclude Include="Src\Network\NetworkContext.h" />
+    <ClInclude Include="Src\Network\NetworkMessage.h" />
+    <ClInclude Include="Src\Network\RemotePlayerRenderer.h" />
+    <ClInclude Include="Src\Scene\BattleScene\BattleScene.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Player\PlayerCharacter.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Character\Enemy\HostEnemySynchronizer.h" />
+    <ClInclude Include="Src\Scene\BattleScene\PlayerInputSender.h" />
+    <ClInclude Include="Src\Scene\MultiScene\RemotePlayerManager.h" />
+    <ClInclude Include="Src\Scene\BattleScene\StompHandler.h" />
+    <ClInclude Include="Src\Scene\GameClearScene.h" />
+<ClInclude Include="Src\Scene\IScene.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Map\Map.h" />
+    <ClInclude Include="Src\Scene\BattleScene\Map\MapLayers.h" />
+    <ClInclude Include="Src\GameInfo.h" />
+    <ClInclude Include="Src\ResourcePath.h" />
+    <ClInclude Include="Src\ResourceArchive.h" />
+    <ClInclude Include="Src\Scene\MultiScene\MultiMenuScene.h" />
+    <ClInclude Include="Src\Scene\SceneChanger.h" />
+    <ClInclude Include="Src\Scene\TitleScene.h" />
+    <ClInclude Include="Src\ScreenSizeManager.h" />
+    <ClInclude Include="Src\SoundPath.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Resource\Background.png" />
+    <Image Include="resource\Bush.png" />
+    <Image Include="resource\Idle.png" />
+    <Image Include="resource\Jump.png" />
+    <Image Include="Resource\Tileset.png" />
+    <Image Include="resource\Tree.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="resource\mapData1.csv" />
+    <None Include="Resource\roomIdConfig.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Log.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="Resource\Sound\bgm_battle.wav" />
+    <Media Include="Resource\Sound\bgm_clear.wav" />
+<Media Include="Resource\Sound\bgm_title.wav" />
+    <Media Include="Resource\Sound\se_damage.wav" />
+    <Media Include="Resource\Sound\se_jump.wav" />
+    <Media Include="Resource\Sound\se_stomp.wav" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{f49f4ff9-8c83-4d36-8084-620da711a2f9}</ProjectGuid>
+    <RootNamespace>dxlib2DactionFlipDash</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <TargetName>フリップダッシュ</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <TargetName>フリップダッシュ</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <TargetName>フリップダッシュ</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <TargetName>フリップダッシュ</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>src;resorce;DxLib_VC\プロジェクトに追加すべきファイル_VC用;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>DxLib_VC\プロジェクトに追加すべきファイル_VC用%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>src;resorce;DxLib_VC\プロジェクトに追加すべきファイル_VC用;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>DxLib_VC\プロジェクトに追加すべきファイル_VC用%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>src;resorce;DxLib_VC\プロジェクトに追加すべきファイル_VC用;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>DxLib_VC\プロジェクトに追加すべきファイル_VC用%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>src;resorce;DxLib_VC\プロジェクトに追加すべきファイル_VC用;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>DxLib_VC\プロジェクトに追加すべきファイル_VC用%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
