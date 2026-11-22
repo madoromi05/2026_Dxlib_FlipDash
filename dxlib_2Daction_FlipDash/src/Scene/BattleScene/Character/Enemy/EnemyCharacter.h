@@ -33,7 +33,7 @@ public:
 	// playerを見つけ時待機するコード
 	static constexpr int kAlertFrames = 60;
 	EnemyCharacter();
-	virtual ~EnemyCharacter() = default;
+	~EnemyCharacter() override = default;
 
 	EnemyCharacter( const EnemyCharacter& ) = delete;
 	EnemyCharacter& operator=( const EnemyCharacter& ) = delete;
@@ -67,6 +67,9 @@ public:
 protected:
 	virtual int   GetDrawWidth()  const = 0;
 	virtual int   GetDrawHeight() const = 0;
+
+	// Initialize から最初に呼ぶ。派生クラス固有の位置と状態をスポーン時の値に戻す
+	virtual void  InitializeImpl( float spawnX, float spawnY ) = 0;
 
 	// 派生クラスが AnimationController に設定を渡す。
 	virtual void  InitializeAnimation() = 0;

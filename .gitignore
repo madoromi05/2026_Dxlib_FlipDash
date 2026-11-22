@@ -10,7 +10,7 @@
 *.userosscache
 *.sln.docstates
 *.env
-dxlibShuting/Log.txt
+dxlib_2Daction_FlipDash/Log.txt
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
@@ -431,6 +431,9 @@ FodyWeavers.xsd
 *.txt
 
 server_config.json
+roomIdConfig.json
+# Cppcheck analysis cache
+*-cppcheck-build-dir/
 
 # CraftPix の素材は画像ファイルのまま再配布できないため、git に入れない
 dxlib_2Daction_FlipDash/resource/**/*.png

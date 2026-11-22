@@ -25,12 +25,8 @@ public:
     void SetWorldPosition(float posX, float posY);
 
     // ICollider 実装
-    ShapeType GetShapeType() const override { return ShapeType::Aabb; }
-    Vec2 GetWorldCenter() const override;
     void GetBoundingBox(Vec2& outMin, Vec2& outMax) const override;
     void DrawDebug(unsigned int color) const override;
-    std::vector<Vec2> GetWorldVertices() const override;
-    std::vector<Vec2> GetSeparatingAxes() const override;
 
     // AABB固有のアクセサ
     float GetLeft() const { return m_worldMin.m_x; }

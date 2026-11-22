@@ -29,11 +29,7 @@
 
 1. このリポジトリの **Releases** から `FlipDash.zip` をダウンロードします。
 2. zip を右クリックし、「すべて展開」で展開します。
-3. 展開した `FlipDash` フォルダの `フリップダッシュ.exe` をダブルクリックします。
-4. タイトルで「SINGLE PLAY」を選ぶと始まります。終わるときは「EXIT」を選ぶか、ウィンドウを閉じます。
-
-- 「Windows によって PC が保護されました」と出たときは、「詳細情報」→「実行」で起動できます。
-- 起動しないときは、[Microsoft Visual C++ 再頒布可能パッケージ（x64）](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist)を入れてください。
+3. 展開した `FlipDash` フォルダの `フリップダッシュ.exe` をダブルクリックします。す。
 
 ## マルチプレイについて
 
@@ -58,7 +54,3 @@ zlib Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler.
 - 効果音・BGM：プログラムで生成した自作の音です。
 - プレイヤーの画像：[Free Shinobi Sprites Pixel Art](https://craftpix.net/freebies/free-shinobi-sprites-pixel-art/)（CraftPix.net）
 - タイル・背景の画像：[Free Green Zone Tileset Pixel Art](https://craftpix.net/freebies/free-green-zone-tileset-pixel-art/)（CraftPix.net）
-
-CraftPix.net の素材は、[ライセンス](https://craftpix.net/file-licenses/)に従って使用しています。
-このライセンスは、画像ファイルをそのまま配ることを禁止しているため、画像はこのリポジトリに含めていません。
-配布している zip では、画像を鍵付きのアーカイブにまとめ、ゲームの中でだけ使える形で入れています。

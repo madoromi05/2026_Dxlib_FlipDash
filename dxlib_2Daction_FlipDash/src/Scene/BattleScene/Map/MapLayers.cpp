@@ -1,5 +1,6 @@
 ﻿#include "MapLayers.h"
 #include "ResourcePath.h"
+#include <algorithm>
 #include <stdexcept>
 #include <cmath>
 
@@ -46,7 +47,7 @@ TileLayer::TileLayer()
     : m_isDebugMode( false )
 	, m_viewportWidth( 1280 )	// 初期値：実際の幅は SetViewportWidth() で上書き
 {
-    for (auto& h : m_tileHandles) h = -1;
+    std::fill( std::begin( m_tileHandles ), std::end( m_tileHandles ), -1 );
 
     // マップデータ定義（枠だけ壁の例）
     for (int y = 0; y < stage_information::kMapHeight; y++) {

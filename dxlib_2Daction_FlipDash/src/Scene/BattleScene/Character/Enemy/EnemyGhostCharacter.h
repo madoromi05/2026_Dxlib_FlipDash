@@ -40,19 +40,19 @@ public:
 
 	EnemyGhostCharacter();
 
-	void Initialize( float spawnX, float spawnY, int hp = 3, int enemyId = -1);
 protected:
 	void SetPositionImpl( float x, float y ) override
 	{
 		m_posX = x;
 		m_posY = y;
 	}
+	void  InitializeImpl( float spawnX, float spawnY ) override;
 	int   GetDrawWidth()  const override { return kDrawWidth; }
 	int   GetDrawHeight() const override { return kDrawHeight; }
 	void  InitializeAnimation() override;
 
 	// 重力を持たないため何もしない。
-	void  UpdatePhysics( Map* /*map*/, float deltaTime );
+	void  UpdatePhysics( Map* /*map*/, float deltaTime ) override;
 	void  Move( Map* map, float playerX, float playerY, bool isAlive, float deltaTime )   override;
 	void  UpdateColliderPosition()                                        override;
 	float GetXImpl()         const override { return m_posX; }
@@ -63,8 +63,8 @@ protected:
 private:
 	// 指定方向にレイを飛ばし、壁に当たるまでの距離を返す。
 	// 壁に当たらなかった場合は kRayLength を返す。
-	float CastRay( Map* map, float originX, float originY,
-		float dirX, float dirY ) const;
+	static float CastRay( Map* map, float originX, float originY,
+		float dirX, float dirY );
 
 	// 現在の移動方向ベクトルをもとに壁回避ベクトルを算出して
 	// (outAvoidX, outAvoidY) に加算する。

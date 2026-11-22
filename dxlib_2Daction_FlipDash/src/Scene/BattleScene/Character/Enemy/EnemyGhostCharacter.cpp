@@ -1,7 +1,7 @@
 ﻿#include "EnemyGhostCharacter.h"
-#include "Scene/BattleScene/map/Map.h"
+#include "Scene/BattleScene/Map/Map.h"
 #include "Collider/MapCollider.h"
-#include "Scene/BattleScene/map/StageInformation.h"
+#include "Scene/BattleScene/Map/StageInformation.h"
 #include "ResourcePath.h"
 #include <cmath>
 #include <algorithm>
@@ -19,14 +19,13 @@ EnemyGhostCharacter::EnemyGhostCharacter()
 	, m_bodyCollider(kColliderWidth, kColliderHeight,kColliderOffsetX, kColliderOffsetY )
 {}
 
-void EnemyGhostCharacter::Initialize( float spawnX, float spawnY ,int hp, int enemyId)
+void EnemyGhostCharacter::InitializeImpl( float spawnX, float spawnY )
 {
 	m_posX = spawnX;
 	m_posY = spawnY;
 	m_isFacingLeft = false;
 
 	UpdateColliderPosition();
-	EnemyCharacter::Initialize( spawnX, spawnY, hp, enemyId);
 }
 
 void EnemyGhostCharacter::InitializeAnimation()
@@ -91,7 +90,7 @@ void EnemyGhostCharacter::Move( Map* map, float playerX, float playerY, bool isA
 float EnemyGhostCharacter::CastRay(
 	Map* map,
 	float originX, float originY,
-	float dirX, float dirY ) const
+	float dirX, float dirY )
 {
 	// DDA（Digital Differential Analyzer）でグリッド境界を正確に走査する。
 	const float gridSize = static_cast< float >( stage_information::kMapGridSize );

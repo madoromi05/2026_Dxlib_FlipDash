@@ -1,6 +1,6 @@
 ﻿#include "EnemyCharacter.h"
 #include "ResourcePath.h"
-#include "Scene/BattleScene/map/Map.h"
+#include "Scene/BattleScene/Map/Map.h"
 #include "DxLib.h"
 #include <limits>
 
@@ -19,6 +19,7 @@ EnemyCharacter::EnemyCharacter()
 void EnemyCharacter::Initialize(
 	float spawnX, float spawnY, int hp, int enemyId )
 {
+	InitializeImpl( spawnX, spawnY );
 	m_enemyId = enemyId;
 	m_hp = hp;
 	m_isDead = false;
@@ -185,7 +186,7 @@ EnemyCharacter::PlayerPosition EnemyCharacter::ResolveTargetPlayer(
 
 	// 未追跡時は最近傍プレイヤーを検知範囲内で探して固定する。
 	float minDistSq = (std::numeric_limits<float>::max)();
-	int   nearestIndex = -1;
+	int   nearestIndex = 0;	// players は空でないので、距離が全て計算できなくても先頭を指す
 
 	for (int i = 0; i < static_cast< int >( players.size() ); ++i)
 	{
@@ -201,7 +202,7 @@ EnemyCharacter::PlayerPosition EnemyCharacter::ResolveTargetPlayer(
 
 	// 検知範囲内に入った時点で追跡対象を固定する。
 	const float detectionRangeSq = GetDetectionRange() * GetDetectionRange();
-	if (nearestIndex >= 0 && minDistSq <= detectionRangeSq)
+	if (minDistSq <= detectionRangeSq)
 	{
 		m_targetPlayerIndex = nearestIndex;
 		return players[m_targetPlayerIndex];

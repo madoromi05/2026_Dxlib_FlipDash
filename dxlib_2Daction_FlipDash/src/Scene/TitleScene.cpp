@@ -101,7 +101,7 @@ void TitleScene::Draw( const ScreenSizeManager& screenSizeManager )
 #endif
 }
 
-bool TitleScene::IsMouseOver( int itemIndex ,const ScreenSizeManager& screenSizeManager) const
+bool TitleScene::IsMouseOver( int itemIndex ,const ScreenSizeManager& screenSizeManager)
 {
 	int mx, my;
 	GetMousePoint( &mx, &my );
@@ -111,7 +111,7 @@ bool TitleScene::IsMouseOver( int itemIndex ,const ScreenSizeManager& screenSize
 	return IsInsideBtn( mx, my, btnY );
 }
 
-bool TitleScene::IsInsideBtn( int mx, int my, int btnY ) const
+bool TitleScene::IsInsideBtn( int mx, int my, int btnY )
 {
 	return mx >= kBtnX && mx <= kBtnX + kBtnW
 		&& my >= btnY && my <= btnY + kBtnH;

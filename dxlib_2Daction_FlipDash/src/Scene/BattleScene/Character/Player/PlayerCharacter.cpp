@@ -1,11 +1,12 @@
 ﻿#include "PlayerCharacter.h"
 #include "DxLib.h"
-#include "Scene/BattleScene/map/Map.h"
+#include "Scene/BattleScene/Map/Map.h"
 #include "SoundPath.h"
 
 PlayerCharacter::PlayerCharacter()
 	: m_isDebugMode( false )
 	, m_isBouncing( false )
+	, m_stompCombo( 0 )
 	, m_hp( kMaxHp )
 	, m_invincibleTimer( 0 )
 	, m_respawnTimer( 0 )
@@ -57,9 +58,7 @@ void PlayerCharacter::Update(Map* map, float deltaTime ) {
 	m_movement.MoveHorizontal( map, m_input.IsRightPressed(), m_input.IsLeftPressed(), deltaTime );
 	m_movement.UpdatePhysics( map, deltaTime );
     if (m_isBouncing && m_movement.IsGrounded()) {
-		if (m_isBouncing) {
-			m_isBouncing = false;
-		}
+		m_isBouncing = false;
 		m_stompCombo = 0;
     }
     m_movement.UpdateColliderPositions();

@@ -4,7 +4,7 @@
 #include "BattleScene.h"
 #include "Scene/SceneChanger.h"
 #include "Network/NetworkContext.h"
-#include "map/StageInformation.h"
+#include "Map/StageInformation.h"
 #include "DxLib.h"
 #include "SoundPath.h"
 #include <random>
@@ -17,7 +17,7 @@ BattleScene::BattleScene()
 
 BattleScene::~BattleScene()
 {
-	Finalize();
+	BattleScene::Finalize();	// デストラクタ中は仮想呼び出しが効かないため、呼ぶ先を明示する
 }
 
 void BattleScene::Initialize( const NetworkContext& networkContext )
@@ -94,7 +94,7 @@ void BattleScene::Initialize( const NetworkContext& networkContext )
 
 	NetworkClient& client = *networkContext.client;
 
-	client.OnGameState = [this]( GameStateData state )
+	client.OnGameState = [this]( const GameStateData& state )
 		{
 			m_latestGameState = state;
 		};
@@ -119,7 +119,7 @@ void BattleScene::Initialize( const NetworkContext& networkContext )
 	}
 	else
 	{
-		client.OnEnemyInit = [this]( EnemyInitData data )
+		client.OnEnemyInit = [this]( const EnemyInitData& data )
 			{
 				if (!m_enemiesInitialized)
 				{

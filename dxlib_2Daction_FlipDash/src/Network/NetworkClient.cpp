@@ -235,7 +235,7 @@ void NetworkClient::PollEvents()
 }
 
 // 簡易JSONパーサー
-RoomConfigData NetworkClient::ParseRoomConfig( const std::string& json ) const
+RoomConfigData NetworkClient::ParseRoomConfig( const std::string& json )
 {
 	RoomConfigData data;
 	data.chars = ExtractString( json, "chars" );
@@ -243,7 +243,7 @@ RoomConfigData NetworkClient::ParseRoomConfig( const std::string& json ) const
 	return data;
 }
 
-RoomStateData NetworkClient::ParseRoomState( const std::string& json ) const
+RoomStateData NetworkClient::ParseRoomState( const std::string& json )
 {
 	RoomStateData data;
 	data.roomId = ExtractString( json, "roomId" );
@@ -255,7 +255,7 @@ RoomStateData NetworkClient::ParseRoomState( const std::string& json ) const
 }
 
 
-GameStateData NetworkClient::ParseGameState( const std::string& json ) const
+GameStateData NetworkClient::ParseGameState( const std::string& json )
 {
 	GameStateData data;
 	data.frame = static_cast< uint32_t >( ExtractInt( json, "frame" ) );
@@ -298,7 +298,7 @@ std::optional<EnemyInitData> NetworkClient::ConsumePendingEnemyInit()
 	return std::exchange( m_pendingEnemyInit, std::nullopt );
 }
 
-std::string NetworkClient::ExtractString( const std::string& json, const std::string& key ) const
+std::string NetworkClient::ExtractString( const std::string& json, const std::string& key )
 {
 	const std::string searchKey = "\"" + key + "\":\"";
 	const size_t keyPos = json.find( searchKey );
@@ -311,7 +311,7 @@ std::string NetworkClient::ExtractString( const std::string& json, const std::st
 	return json.substr( start, end - start );
 }
 
-float NetworkClient::ExtractFloat( const std::string& json, const std::string& key ) const
+float NetworkClient::ExtractFloat( const std::string& json, const std::string& key )
 {
 	const std::string searchKey = "\"" + key + "\":";
 	const size_t keyPos = json.find( searchKey );
@@ -322,7 +322,7 @@ float NetworkClient::ExtractFloat( const std::string& json, const std::string& k
 	catch (...) { return 0.0f; }
 }
 
-int NetworkClient::ExtractInt( const std::string& json, const std::string& key ) const
+int NetworkClient::ExtractInt( const std::string& json, const std::string& key )
 {
 	const std::string searchKey = "\"" + key + "\":";
 	const size_t keyPos = json.find( searchKey );
@@ -333,7 +333,7 @@ int NetworkClient::ExtractInt( const std::string& json, const std::string& key )
 	catch (...) { return 0; }
 }
 
-bool NetworkClient::ExtractBool( const std::string& json, const std::string& key ) const
+bool NetworkClient::ExtractBool( const std::string& json, const std::string& key )
 {
 	const std::string searchKey = "\"" + key + "\":";
 	const size_t keyPos = json.find( searchKey );
@@ -343,7 +343,7 @@ bool NetworkClient::ExtractBool( const std::string& json, const std::string& key
 	return json.substr( start, 4 ) == "true";
 }
 
-std::vector<std::string> NetworkClient::ExtractArray( const std::string& json, const std::string& key ) const
+std::vector<std::string> NetworkClient::ExtractArray( const std::string& json, const std::string& key )
 {
 	std::vector<std::string> result;
 	const std::string searchKey = "\"" + key + "\":[";
@@ -370,7 +370,7 @@ std::vector<std::string> NetworkClient::ExtractArray( const std::string& json, c
 	return result;
 }
 
-std::vector<std::string> NetworkClient::ExtractObjectArray( const std::string& json, const std::string& key ) const
+std::vector<std::string> NetworkClient::ExtractObjectArray( const std::string& json, const std::string& key )
 {
 	std::vector<std::string> result;
 	const std::string searchKey = "\"" + key + "\":[";
@@ -442,7 +442,7 @@ void NetworkClient::SendEnemyPositions( const std::vector<EnemyPositionEntry>& e
 	Send( PacketType::EnemyPositions, json );
 }
 
-EnemyInitData NetworkClient::ParseEnemyInit( const std::string& json ) const
+EnemyInitData NetworkClient::ParseEnemyInit( const std::string& json )
 {
 	EnemyInitData data;
 	for (const auto& obj : ExtractObjectArray( json, "enemies" ))

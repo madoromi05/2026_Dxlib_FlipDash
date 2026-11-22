@@ -16,7 +16,7 @@ class Map;
 class PlayerCharacter : public IDrawable {
 public:
     PlayerCharacter();
-    ~PlayerCharacter();
+    ~PlayerCharacter() override;
     void Initialize(Map* map);
     void Update(class Map* map, float deltaTime );
     void Draw(float cameraX, float cameraY) const override;
@@ -38,7 +38,6 @@ public:
 	bool IsDead()       const { return m_hp <= 0 && !IsRespawning(); }
 	bool IsInvincible() const { return m_invincibleTimer > 0; }
 	int  GetHp()        const { return m_hp; }
-	int  GetMaxHp()     const { return kMaxHp; }
 	PlayerMovementController& GetMovement() { return m_movement; }
     const PlayerMovementController& GetMovement() const { return m_movement; }
 

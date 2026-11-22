@@ -1,9 +1,8 @@
-#pragma once
-#include <cmath>
+ï»¿#pragma once
 
 /// <summary>
-/// 2DƒxƒNƒgƒ‹\‘¢‘ÌB
-/// Õ“Ë”»’è‚Åg—p‚·‚é“àÏEŠOÏE‰ñ“]E³‹K‰»‚È‚Ç‚Ì‰‰Z‚ğ’ñ‹Ÿ‚·‚éB
+/// 2Dãƒ™ã‚¯ãƒˆãƒ«æ§‹é€ ä½“
+/// ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã®ä½ç½®ãƒ»ç¯„å›²ã®å—ã‘æ¸¡ã—ã¨å››å‰‡æ¼”ç®—ã‚’æä¾›ã™ã‚‹
 /// </summary>
 struct Vec2 {
     float m_x;
@@ -12,7 +11,7 @@ struct Vec2 {
     Vec2() : m_x(0.0f), m_y(0.0f) {}
     Vec2(float x, float y) : m_x(x), m_y(y) {}
 
-    // l‘¥‰‰Z
+    // å››å‰‡æ¼”ç®—
     Vec2 operator+(const Vec2& other) const { return Vec2(m_x + other.m_x, m_y + other.m_y); }
     Vec2 operator-(const Vec2& other) const { return Vec2(m_x - other.m_x, m_y - other.m_y); }
     Vec2 operator*(float scalar) const { return Vec2(m_x * scalar, m_y * scalar); }
@@ -22,75 +21,4 @@ struct Vec2 {
     Vec2& operator-=(const Vec2& other) { m_x -= other.m_x; m_y -= other.m_y; return *this; }
 
     Vec2 operator-() const { return Vec2(-m_x, -m_y); }
-
-    /// <summary>
-    /// “àÏ
-    /// •ª—£²’è—‚ÅË‰e‚ÌŒvZ‚Ég—p‚·‚é
-    /// </summary>
-    static float Dot(const Vec2& a, const Vec2& b) {
-        return a.m_x * b.m_x + a.m_y * b.m_y;
-    }
-
-    /// <summary>
-    /// ŠOÏ
-    /// 2D‚Å‚Í•„†‚Å¶‰E‚Ç‚¿‚ç‘¤‚É‚ ‚é‚©‚ğ”»’è‚Å‚«‚é
-    /// </summary>
-    static float Cross(const Vec2& a, const Vec2& b) {
-        return a.m_x * b.m_y - a.m_y * b.m_x;
-    }
-
-    /// <summary>
-    /// ƒxƒNƒgƒ‹‚Ì’·‚³
-    /// </summary>
-    float Length() const {
-        return std::sqrt(m_x * m_x + m_y * m_y);
-    }
-
-    /// <summary>
-    /// ƒxƒNƒgƒ‹‚Ì’·‚³‚Ì“ñæi•½•ûª‚ğ”ğ‚¯‚Ä‚‘¬”äŠr‚·‚é‚½‚ß‚Ég—pj
-    /// </summary>
-    float LengthSquared() const {
-        return m_x * m_x + m_y * m_y;
-    }
-
-    /// <summary>
-    /// ³‹K‰»i’·‚³1‚ÌƒxƒNƒgƒ‹‚É‚·‚éj
-    /// •ª—£²‚ğ‹‚ß‚é‚Æ‚«‚Ég—p‚·‚é
-    /// </summary>
-    Vec2 Normalized() const {
-        float len = Length();
-        if (len < 1e-6f) return Vec2(0.0f, 0.0f);
-        return Vec2(m_x / len, m_y / len);
-    }
-
-    /// <summary>
-    /// –@üƒxƒNƒgƒ‹i90“x‰ñ“]j
-    /// •Ó‚É‘Î‚·‚é•ª—£²‚ğ‹‚ß‚é‚½‚ß‚Ég—p‚·‚é
-    /// </summary>
-    Vec2 Perpendicular() const {
-        return Vec2(m_y, -m_x);
-    }
-
-    /// <summary>
-    /// ”CˆÓŠp“x‚Å‰ñ“]iƒ‰ƒWƒAƒ“j
-    /// OBB‚Ì’¸“_ŒvZ‚âƒRƒ‰ƒCƒ_[‚Ì¶‰E”½“]‚Ég—p‚·‚é
-    /// ‰ñ“]s—ñ: [cos -sin] [x]
-    ///           [sin  cos] [y]
-    /// </summary>
-    Vec2 Rotated(float radians) const {
-        float cosR = std::cos(radians);
-        float sinR = std::sin(radians);
-        return Vec2(
-            m_x * cosR - m_y * sinR,
-            m_x * sinR + m_y * cosR
-        );
-    }
-
-    /// <summary>
-    /// X²•ûŒü‚É”½“]i¶‰E”½“]—pj
-    /// ƒLƒƒƒ‰ƒNƒ^[‚ª¶‚ğŒü‚¢‚½‚Æ‚«AƒRƒ‰ƒCƒ_[‚ÌƒIƒtƒZƒbƒg‚ğ”½“]‚·‚é
-    /// </summary>
-    Vec2 FlippedX(float pivotX) const {
-        return Vec2(2.0f * pivotX - m_x, m_y);
-    }
 };

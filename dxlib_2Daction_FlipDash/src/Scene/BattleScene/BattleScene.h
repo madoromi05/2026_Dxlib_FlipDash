@@ -5,7 +5,7 @@
 #include "Camera/Camera.h"
 #include "DrawInterface/DrawableList.h"
 #include "Network/NetworkClient.h"
-#include "map/Map.h"
+#include "Map/Map.h"
 #include "Scene/BattleScene/Character/Enemy/HostEnemySynchronizer.h"
 #include "Scene/BattleScene/Character/Enemy/EnemySynchronizer.h"
 #include "PlayerInputSender.h"
@@ -16,10 +16,9 @@
 class BattleScene : public IScene {
 public:
     BattleScene();
-    virtual ~BattleScene();
+    ~BattleScene() override;
 
-	void Initialize( const NetworkContext& networkContext );
-	// 変更後
+	void Initialize( const NetworkContext& networkContext ) override;
 	void Update( SceneChanger* sceneChanger, float deltaTime,
 		const ScreenSizeManager&, NetworkContext&, InputHandler& ) override;
 	void Draw( const ScreenSizeManager& screenSizeManager ) override;

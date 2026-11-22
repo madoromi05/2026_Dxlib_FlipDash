@@ -27,7 +27,7 @@ public:
     // 毎フレームのUpdate/Draw時にこれを呼んでリストに登録する
     void Add(IDrawable* drawable, int layer)
     {
-		if (drawable && drawable->IsVisible()) {
+		if (drawable) {
 			DrawRequest req {layer, drawable};
 			auto it = std::lower_bound( m_drawables.begin(), m_drawables.end(), req );
 			m_drawables.insert( it, req );

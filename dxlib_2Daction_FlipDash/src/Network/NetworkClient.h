@@ -28,7 +28,6 @@ public:
 	NetworkClient& operator=( const NetworkClient& ) = delete;
 
 	bool ConnectServer( const std::string& host, int port );
-	bool IsConnected() const { return m_isConnected; }
 	void Disconnect();
 
 	// 送信
@@ -57,12 +56,12 @@ public:
 		bool isGoalReached = false );
 
 	// 各イベントはメインスレッドの PollEvents() 内で呼ばれる。
-	std::function<void()>                    OnPong;
-	std::function<void( RoomConfigData )>    OnRoomConfig;
-	std::function<void( RoomStateData )>     OnRoomState;
-	std::function<void( GameStateData )>     OnGameState;
-	std::function<void( EnemyInitData )>     OnEnemyInit;
-	std::function<void( std::string )>       OnError;
+	std::function<void()>                         OnPong;
+	std::function<void( const RoomConfigData& )>  OnRoomConfig;
+	std::function<void( const RoomStateData& )>   OnRoomState;
+	std::function<void( const GameStateData& )>   OnGameState;
+	std::function<void( const EnemyInitData& )>   OnEnemyInit;
+	std::function<void( const std::string& )>     OnError;
 
 	// 受信キューを処理してコールバックを呼ぶ。毎フレーム呼ぶこと。
 	void PollEvents();
@@ -82,26 +81,26 @@ private:
 
 	// JSONから各データを解析する簡易パーサー。
 	// 外部ライブラリ不使用のため手動でキーを検索する。
-	RoomStateData ParseRoomState( const std::string& json ) const;
-	GameStateData ParseGameState( const std::string& json ) const;
-	RoomConfigData ParseRoomConfig( const std::string& json ) const;
+	static RoomStateData ParseRoomState( const std::string& json );
+	static GameStateData ParseGameState( const std::string& json );
+	static RoomConfigData ParseRoomConfig( const std::string& json );
 
-	EnemyInitData ParseEnemyInit( const std::string& json ) const;
+	static EnemyInitData ParseEnemyInit( const std::string& json );
 
 	// JSONから文字列値を取得するユーティリティ。
 	// キーが見つからない場合は空文字を返す。
-	std::string ExtractString( const std::string& json, const std::string& key ) const;
+	static std::string ExtractString( const std::string& json, const std::string& key );
 
 	// JSONから数値を取得するユーティリティ。
-	float ExtractFloat( const std::string& json, const std::string& key ) const;
-	int   ExtractInt( const std::string& json, const std::string& key ) const;
-	bool  ExtractBool( const std::string& json, const std::string& key ) const;
+	static float ExtractFloat( const std::string& json, const std::string& key );
+	static int   ExtractInt( const std::string& json, const std::string& key );
+	static bool  ExtractBool( const std::string& json, const std::string& key );
 
 	// JSON配列の各要素を文字列として返す。
-	std::vector<std::string> ExtractArray( const std::string& json, const std::string& key ) const;
+	static std::vector<std::string> ExtractArray( const std::string& json, const std::string& key );
 
 	// JSON配列内のオブジェクトリストを返す（各要素が "{...}" 形式）。
-	std::vector<std::string> ExtractObjectArray( const std::string& json, const std::string& key ) const;
+	static std::vector<std::string> ExtractObjectArray( const std::string& json, const std::string& key );
 
 	uintptr_t         m_socket;       // SOCKET型をWinSock非依存で保持する
 	std::atomic<bool> m_isConnected;

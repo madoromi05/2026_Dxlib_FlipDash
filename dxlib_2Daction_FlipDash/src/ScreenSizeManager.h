@@ -12,7 +12,6 @@ public:
 	void ConvertMousePoint( int& mx, int& my ) const;
 
     int GetLogicalWidth() const { return m_logicalWidth; }
-    int GetLogicalHeight() const { return m_logicalHeight; }
 private:
     int m_virtualScreenHandle; // 仮想スクリーンのハンドル
     int m_monitorWidth;        // 実際のモニターの幅

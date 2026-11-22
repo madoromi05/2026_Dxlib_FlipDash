@@ -1,5 +1,5 @@
 ﻿#include "EnemySpawner.h"
-#include "Scene/BattleScene/map/Map.h"
+#include "Scene/BattleScene/Map/Map.h"
 #include "Scene/BattleScene/Character/Enemy/EnemySlimeCharacter.h"
 #include "Scene/BattleScene/Character/Enemy/EnemyGhostCharacter.h"
 

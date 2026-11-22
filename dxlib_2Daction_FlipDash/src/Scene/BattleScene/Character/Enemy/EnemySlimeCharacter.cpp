@@ -1,5 +1,5 @@
 ﻿#include "EnemySlimeCharacter.h"
-#include "Scene/BattleScene/map/Map.h"
+#include "Scene/BattleScene/Map/Map.h"
 #include "Collider/MapCollider.h"
 #include "ResourcePath.h"
 #include <cmath>
@@ -19,7 +19,7 @@ EnemySlimeCharacter::EnemySlimeCharacter()
 	, m_bodyCollider(kColliderWidth, kColliderHeight, kColliderOffsetX, kColliderOffsetY )
 {}
 
-void EnemySlimeCharacter::Initialize( float spawnX, float spawnY , int hp, int enemyId)
+void EnemySlimeCharacter::InitializeImpl( float spawnX, float spawnY )
 {
 	m_posX = spawnX;
 	m_posY = spawnY;
@@ -29,8 +29,6 @@ void EnemySlimeCharacter::Initialize( float spawnX, float spawnY , int hp, int e
 	m_isGrounded = false;
 	m_verticalSpeed = 0;
 	m_verticalForceDecimalPart = 0;
-
-	EnemyCharacter::Initialize( spawnX, spawnY, hp, enemyId);
 }
 
 void EnemySlimeCharacter::InitializeAnimation()
@@ -88,7 +86,6 @@ void EnemySlimeCharacter::UpdatePhysics( Map* map, float deltaTime )
 	}
 	else
 	{
-		constexpr float kSnapOffset = 1.0f;
 		while (!IsCollidingWithMap( map, m_posX, m_posY + kGroundCheckOffset ))
 		{
 			m_posY += kGroundCheckOffset;

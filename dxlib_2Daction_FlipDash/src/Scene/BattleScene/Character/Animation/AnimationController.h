@@ -121,8 +121,8 @@ private:
 
 	// 左右・上下の反転フラグから DrawModified に渡す4頂点座標を計算する。
 	// 左右反転はX座標の入れ替え、上下反転はY座標の入れ替えで独立して処理できる。
-	DrawVertices CalcDrawVertices( int leftX, int rightX, int topY, int bottomY,
-		const DrawOrientation& orientation ) const
+	static DrawVertices CalcDrawVertices( int leftX, int rightX, int topY, int bottomY,
+		const DrawOrientation& orientation )
 	{
 		return DrawVertices {
 			orientation.isFacingLeft ? rightX : leftX,

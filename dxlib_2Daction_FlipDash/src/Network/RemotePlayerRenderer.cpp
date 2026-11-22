@@ -25,7 +25,6 @@ void RemotePlayerRenderer::ApplyState( const PlayerStateData& state )
 	m_playerName = state.playerName;
 
 	// hp=0 means respawning (blinking)
-	const int prevHp = m_hp;
 	m_hp = state.hp;
 	if (m_hp <= 0 && !m_isRespawning)
 	{

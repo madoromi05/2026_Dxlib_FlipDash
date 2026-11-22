@@ -60,16 +60,16 @@ private:
 	static int  CellRow( int idx ) { return idx / stage_information::kRoomGridCols; }
 
 	// idx の上下左右に隣接するグリッドセルを返す
-	std::vector<int> GetGridNeighbors( int idx ) const;
+	static std::vector<int> GetGridNeighbors( int idx );
 
 	// next へ進んだとき接続数制約を満たすか検証する。
 	// visited には現在経路上のセルが入っている。
 	// prev は直前のセル（next と経路上でつながるセル）。
-	bool CanVisit( int next, int prev, const std::vector<bool>& visited ) const;
+	static bool CanVisit( int next, int prev, const std::vector<bool>& visited );
 
 	// バックトラッキングで一本道グリッド経路を生成する。
 	// 成功時は true を返し path に結果を格納する。
-	bool Backtrack(
+	static bool Backtrack(
 		std::vector<int>& path,
 		std::vector<bool>& visited,
 		std::mt19937& gen
@@ -93,7 +93,7 @@ private:
 	bool IsOutOfBounds( int x, int y ) const;
 
 	// 生成したパスが左右対称か判定する（対称なら再生成が必要）
-	bool IsPathLeftRightSymmetric( const std::vector<int>& path ) const;
+	static bool IsPathLeftRightSymmetric( const std::vector<int>& path );
 
 	// -------------------------------------------------------
 	// メンバ変数

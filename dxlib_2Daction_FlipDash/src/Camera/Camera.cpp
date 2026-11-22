@@ -1,5 +1,5 @@
 ﻿#include "Camera.h"
-#include "Scene/BattleScene/map/Stageinformation.h"
+#include "Scene/BattleScene/Map/StageInformation.h"
 #include <algorithm>
 
 Camera::Camera()

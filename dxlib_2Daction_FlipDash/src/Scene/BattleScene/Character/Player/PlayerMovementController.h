@@ -10,7 +10,7 @@ class Map;
 class PlayerMovementController {
 public:
 	PlayerMovementController();
-    void Initialize(Map* map);
+    void Initialize(const Map* map);
 
     void UpdateColliderPositions();
     void MoveHorizontal(Map* map, bool isRightPressed, bool isLeftPressed, float deltaTime);
@@ -30,7 +30,6 @@ public:
 	float GetX()                    const { return m_posX; }
 	float GetY()                    const { return m_posY; }
 	float GetHorizontalSpeed()      const { return m_horizontalSpeed; }
-	float GetVerticalSpeed()        const { return m_verticalSpeed; }
 	bool  IsGrounded()              const { return m_isGrounded; }
 	bool  IsFacingLeft()            const { return m_isFacingLeft; }
 	GravityDirection GetGravityDirection() const { return m_gravityDirection; }

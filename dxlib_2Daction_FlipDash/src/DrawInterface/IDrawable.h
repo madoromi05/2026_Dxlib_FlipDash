@@ -1,34 +1,10 @@
-#pragma once
+ï»¿#pragma once
 
-// •`‰æ‰Â”\‚ÈƒIƒuƒWƒFƒNƒg‚ÌƒCƒ“ƒ^[ƒtƒF[ƒXB
-
+// æç”»å¯èƒ½ãªã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
 class IDrawable
 {
-private:
-    bool m_isVisible;
-
 public:
-    IDrawable() : m_isVisible(true) {};
     virtual ~IDrawable() = default;
 
-public:
     virtual void Draw(float cameraX, float cameraY) const = 0;
-
-    // ƒIƒuƒWƒFƒNƒg‚ğu•\¦‚·‚év‚æ‚¤‚Éİ’è
-    void Show()
-    {
-        m_isVisible = true;
-    }
-
-    // ƒIƒuƒWƒFƒNƒg‚ğu•\¦‚·‚év‚æ‚¤‚Éİ’è
-    void Hide()
-    {
-        m_isVisible = false;
-    }
-
-	// ƒIƒuƒWƒFƒNƒg‚ªu•\¦‚·‚évó‘Ô‚©‚Ç‚¤‚©‚ğ•Ô‚·
-    bool IsVisible() const
-    {
-        return m_isVisible;
-    }
 };

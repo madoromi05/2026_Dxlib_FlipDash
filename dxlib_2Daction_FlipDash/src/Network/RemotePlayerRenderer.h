@@ -15,7 +15,6 @@ public:
 	void Update( float deltaTime );
 	void Draw( float cameraX, float cameraY ) const;
 
-	int			GetPlayerId()  const { return m_playerId; }
 	float		GetCurrentX()  const { return m_currentX; }
 	float		GetCurrentY()  const { return m_currentY; }
 private:

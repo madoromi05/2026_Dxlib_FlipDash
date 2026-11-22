@@ -70,7 +70,7 @@ private:
 
 	// NetworkClient のコールバックを登録する。
 	void SetupNetworkCallbacks( NetworkContext& networkContext );
-	bool IsInsideBtn( int mx, int my, int btnY ) const;
+	static bool IsInsideBtn( int mx, int my, int btnY );
 
 	int m_bgmHandle = -1;
 };

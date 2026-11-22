@@ -32,6 +32,6 @@ private:
 	int  m_selectedIndex = 0;
 	int  m_bgmHandle = -1;
 
-	bool IsMouseOver( int itemIndex, const ScreenSizeManager& screenSizeManager ) const;
-	bool IsInsideBtn( int mx, int my, int btnY ) const;
+	static bool IsMouseOver( int itemIndex, const ScreenSizeManager& screenSizeManager );
+	static bool IsInsideBtn( int mx, int my, int btnY );
 };

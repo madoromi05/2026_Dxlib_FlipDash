@@ -40,7 +40,7 @@ private:
     int m_graphHandle;
 	tstring m_fileName;
 public:
-    BackgroundLayer(const tstring& fileName) : m_graphHandle(-1), m_fileName(fileName) {}
+    explicit BackgroundLayer(const tstring& fileName) : m_graphHandle(-1), m_fileName(fileName) {}
     void Initialize() override;
     void Finalize() override;
     void RegisterTo(DrawableList* list) override;

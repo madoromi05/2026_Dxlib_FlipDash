@@ -19,7 +19,6 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="GenerateSounds.cpp" />
     <ClCompile Include="Src\Scene\BattleScene\PlayerInputSender.cpp" />
     <ClCompile Include="Src\Scene\BattleScene\Character\Enemy\EnemySynchronizer.cpp" />
     <ClCompile Include="Src\Camera\Camera.cpp" />
@@ -31,12 +30,9 @@
     <ClCompile Include="Src\Scene\BattleScene\Character\Player\PlayerHpUI.cpp" />
     <ClCompile Include="Src\Scene\BattleScene\Character\Player\PlayerMovementController.cpp" />
     <ClCompile Include="Src\Collider\AabbCollider.cpp" />
-    <ClCompile Include="Src\Collider\CircleCollider.cpp" />
     <ClCompile Include="Src\Input\InputHandler.cpp" />
     <ClCompile Include="Src\Scene\BattleScene\Character\Animation\SpriteAnimation.cpp" />
-    <ClCompile Include="Src\Collider\CollisionHelper.cpp" />
     <ClCompile Include="Src\Collider\MapCollider.cpp" />
-    <ClCompile Include="Src\Collider\ObbCollider.cpp" />
     <ClCompile Include="Src\Scene\BattleScene\Map\GoalObject.cpp" />
     <ClCompile Include="Src\Scene\BattleScene\Map\MapGenerator.cpp" />
     <ClCompile Include="Src\Network\NetworkClient.cpp" />
@@ -71,11 +67,8 @@
     <ClInclude Include="Src\Scene\BattleScene\Character\Player\PlayerHpUI.h" />
     <ClInclude Include="Src\Scene\BattleScene\Character\Player\PlayerMovementController.h" />
     <ClInclude Include="Src\Collider\AabbCollider.h" />
-    <ClInclude Include="Src\Collider\CircleCollider.h" />
-    <ClInclude Include="Src\Collider\CollisionHelper.h" />
     <ClInclude Include="Src\Collider\ICollider.h" />
     <ClInclude Include="Src\Collider\MapCollider.h" />
-    <ClInclude Include="Src\Collider\ObbCollider.h" />
     <ClInclude Include="Src\Collider\Vecter2.h" />
     <ClInclude Include="Src\DrawInterface\IDrawable.h" />
     <ClInclude Include="Src\DrawInterface\DrawableList.h" />

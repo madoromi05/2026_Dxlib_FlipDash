@@ -2,7 +2,6 @@
 #include <algorithm>
 #include <stdexcept>
 #include <numeric>
-#include <set>
 #include <unordered_set>
 
 using CellType = map_generation::CellType;
@@ -110,7 +109,7 @@ void MapGenerator::Generate(
 // -------------------------------------------------------
 // グリッドセルの隣接セルリストを返す
 // -------------------------------------------------------
-std::vector<int> MapGenerator::GetGridNeighbors( int idx ) const {
+std::vector<int> MapGenerator::GetGridNeighbors( int idx ) {
 	const int col = CellCol( idx );
 	const int row = CellRow( idx );
 
@@ -136,12 +135,10 @@ std::vector<int> MapGenerator::GetGridNeighbors( int idx ) const {
 // 空間的に隣接する訪問済みセルのうち、直前セル prev 以外が
 // 存在する場合は接続数が 2 を超えるためNG。
 // -------------------------------------------------------
-bool MapGenerator::CanVisit( int next, int prev, const std::vector<bool>& visited ) const {
-	for (const int nb : GetGridNeighbors( next )) {
-		if (nb == prev) continue;
-		if (visited[nb]) return false;
-	}
-	return true;
+bool MapGenerator::CanVisit( int next, int prev, const std::vector<bool>& visited ) {
+	const std::vector<int> neighbors = GetGridNeighbors( next );
+	return std::none_of( neighbors.begin(), neighbors.end(),
+		[&]( int nb ) { return nb != prev && visited[nb]; } );
 }
 
 // -------------------------------------------------------
@@ -186,7 +183,6 @@ bool MapGenerator::Backtrack(
 
 	// 現在地の隣接セルをシャッフルして順に試す
 	const int cur = path.back();
-	const int prev = path.size() >= 2 ? path[path.size() - 2] : -1;
 
 	std::vector<int> candidates = GetGridNeighbors( cur );
 	shuffleDeterministic( candidates, gen );
@@ -200,13 +196,9 @@ bool MapGenerator::Backtrack(
 			static_cast< int >( path.size() ) + 1 == stage_information::kRoomGridCount;
 		if (isLastCell) {
 			// next の隣接セルのうち cur 以外に訪問済みがあれば接続数 ≥ 2 になるためNG
-			bool hasOtherVisitedNeighbor = false;
-			for (const int nb : GetGridNeighbors( next )) {
-				if (nb != cur && visited[nb]) {
-					hasOtherVisitedNeighbor = true;
-					break;
-				}
-			}
+			const std::vector<int> neighbors = GetGridNeighbors( next );
+			const bool hasOtherVisitedNeighbor = std::any_of( neighbors.begin(), neighbors.end(),
+				[&]( int nb ) { return nb != cur && visited[nb]; } );
 			if (hasOtherVisitedNeighbor) continue;
 		}
 
@@ -247,19 +239,11 @@ void MapGenerator::WriteToMapData(
 		std::vector<CellType>( static_cast< size_t >( m_height ), CellType::Wall )
 	);
 	// 経路上の各区画を空間にする
-	const std::set<int> pathSet( path.begin(), path.end() );
-
 	for (const int idx : path) {
 		const int col = CellCol( idx );
 		const int row = CellRow( idx );
 		const int originX = col * stage_information::kRoomSize;
 		const int originY = row * stage_information::kRoomSize;
-
-		// 隣接する選択済み区画の方向を調べる
-		const bool openTop = pathSet.count( CellIndex( col, row - 1 ) ) > 0;
-		const bool openBottom = pathSet.count( CellIndex( col, row + 1 ) ) > 0;
-		const bool openLeft = pathSet.count( CellIndex( col - 1, row ) ) > 0;
-		const bool openRight = pathSet.count( CellIndex( col + 1, row ) ) > 0;
 
 		for (int dy = 0; dy < stage_information::kRoomSize; ++dy) {
 			for (int dx = 0; dx < stage_information::kRoomSize; ++dx) {
@@ -296,7 +280,7 @@ bool MapGenerator::IsOutOfBounds( int x, int y ) const {
 // すべてのセル (col, row) に対して鏡像 (kRoomGridCols-1-col, row) も
 // パスに含まれるなら左右対称とみなす。
 // -------------------------------------------------------
-bool MapGenerator::IsPathLeftRightSymmetric( const std::vector<int>& path ) const {
+bool MapGenerator::IsPathLeftRightSymmetric( const std::vector<int>& path ) {
 	std::unordered_set<int> pathSet( path.begin(), path.end() );
 	for (int idx : path)
 	{

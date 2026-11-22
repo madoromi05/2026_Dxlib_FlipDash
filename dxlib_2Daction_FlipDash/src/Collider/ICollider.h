@@ -1,54 +1,21 @@
-#pragma once
+ï»¿#pragma once
 #include "Vecter2.h"
-#include <vector>
 
 /// <summary>
-/// ƒRƒ‰ƒCƒ_[‚ÌŒ`óƒ^ƒCƒv
-/// </summary>
-enum class ShapeType {
-    Aabb,       // ²•½s‹éŒ`
-    Obb,        // ‰ñ“]‘Î‰‹éŒ`
-    Circle      // ‰~Œ`
-};
-
-/// <summary>
-/// ‘SƒRƒ‰ƒCƒ_[‚ÌŠî’êƒCƒ“ƒ^[ƒtƒF[ƒXB
+/// å…¨ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã®åŸºåº•ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
 /// </summary>
 class ICollider {
 public:
     virtual ~ICollider() = default;
 
     /// <summary>
-    /// ƒRƒ‰ƒCƒ_[‚ÌŒ`óƒ^ƒCƒv‚ğ•Ô‚·
-    /// ƒ_ƒuƒ‹ƒfƒBƒXƒpƒbƒ`‚Å”»’èŠÖ”‚ğ‘I‘ğ‚·‚é‚½‚ß‚Ég—p‚·‚é
-    /// </summary>
-    virtual ShapeType GetShapeType() const = 0;
-
-    /// <summary>
-    /// ƒ[ƒ‹ƒhÀ•W‚Å‚ÌƒRƒ‰ƒCƒ_[’†S‚ğ•Ô‚·
-    /// </summary>
-    virtual Vec2 GetWorldCenter() const = 0;
-
-    /// <summary>
-    /// ‚±‚ÌƒRƒ‰ƒCƒ_[‚ğŠ®‘S‚ÉˆÍ‚ŞAABB‚ğ•Ô‚·iƒuƒ[ƒhƒtƒF[ƒY—pj
-    /// •Ô‚è’l: [0]=¶ã, [1]=‰E‰º
+    /// ã“ã®ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã‚’å®Œå…¨ã«å›²ã‚€AABBã‚’è¿”ã™
+    /// outMin ã«å·¦ä¸Šã€outMax ã«å³ä¸‹ã‚’å…¥ã‚Œã‚‹
     /// </summary>
     virtual void GetBoundingBox(Vec2& outMin, Vec2& outMax) const = 0;
 
     /// <summary>
-    /// ƒfƒoƒb—p“–‚½‚è”»’è•`‰æ
+    /// ãƒ‡ãƒãƒƒã‚°ç”¨å½“ãŸã‚Šåˆ¤å®šæç”»
     /// </summary>
     virtual void DrawDebug(unsigned int color) const = 0;
-
-    /// <summary>
-    /// ƒ[ƒ‹ƒhÀ•W‚Å‚Ì’¸“_ƒŠƒXƒg‚ğ•Ô‚·iSAT”»’è‚Ég—pj
-    /// ‰~Œ`‚Ìê‡‚Í‹ó‚ğ•Ô‚·
-    /// </summary>
-    virtual std::vector<Vec2> GetWorldVertices() const { return {}; }
-
-    /// <summary>
-    /// SAT”»’è‚Åg—p‚·‚é•ª—£²‚ÌƒŠƒXƒg‚ğ•Ô‚·
-    /// ‰~Œ`‚Ìê‡‚Í‹ó‚ğ•Ô‚·i‰~‚Í“®“I‚É²‚ğŒˆ‚ß‚é‚½‚ßj
-    /// </summary>
-    virtual std::vector<Vec2> GetSeparatingAxes() const { return {}; }
 };

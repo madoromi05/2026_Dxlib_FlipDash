@@ -51,10 +51,6 @@ StompHandler::HitStompResult StompHandler::Update(
 		const bool overlapsY = playerMax.m_y > enemyMin.m_y && playerMin.m_y < enemyMax.m_y;
 		if (!overlapsX || !overlapsY) continue;
 
-		const float enemyCenterY = ( enemyMin.m_y + enemyMax.m_y ) * 0.5f;
-		const bool isRising = !player.GetMovement().IsGrounded()
-			&& !player.GetMovement().IsFallingInGravityDirection();
-
 		// 重力関係なく落下中に踏みつけ
 		const bool isStomp = isFalling;
 		if (isStomp)

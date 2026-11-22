@@ -1,5 +1,5 @@
 ﻿#include "PlayerMovementController.h"
-#include "Scene/BattleScene/map/Map.h"
+#include "Scene/BattleScene/Map/Map.h"
 #include "Collider/MapCollider.h"
 
 PlayerMovementController::PlayerMovementController()
@@ -13,7 +13,7 @@ PlayerMovementController::PlayerMovementController()
 	, m_bodyCollider( 60.0f, 90.0f, 34.0f, 40.0f )
 {}
 
-void PlayerMovementController::Initialize( Map* map ) {
+void PlayerMovementController::Initialize( const Map* map ) {
 	if (map != nullptr) {
 		int baseGridX = map->GetStartX() * stage_information::kMapGridSize;
 		int baseGridY = map->GetStartY() * stage_information::kMapGridSize;

@@ -31,7 +31,6 @@ public:
 	static constexpr float kDetectionRange = 200.0f;
 
 	EnemySlimeCharacter();
-	void Initialize( float spawnX, float spawnY, int hp = 5, int enemyId = -1);
 	bool IsGrounded() const { return m_isGrounded; }
 
 protected:
@@ -40,6 +39,7 @@ protected:
 		m_posX = x;
 		m_posY = y;
 	}
+	void  InitializeImpl( float spawnX, float spawnY ) override;
 	int   GetDrawWidth()  const override { return kDrawWidth; }
 	int   GetDrawHeight() const override { return kDrawHeight; }
 	void  InitializeAnimation() override;

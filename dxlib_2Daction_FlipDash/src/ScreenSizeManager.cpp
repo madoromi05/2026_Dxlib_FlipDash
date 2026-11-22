@@ -1,5 +1,5 @@
 ﻿#include "ScreenSizeManager.h"
-#include "Scene/BattleScene/map/StageInformation.h"
+#include "Scene/BattleScene/Map/StageInformation.h"
 #include "GameInfo.h"
 #include "DxLib.h"
 #include <algorithm>

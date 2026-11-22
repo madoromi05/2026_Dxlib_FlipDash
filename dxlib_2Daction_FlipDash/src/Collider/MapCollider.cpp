@@ -1,6 +1,6 @@
 ﻿#include "MapCollider.h"
-#include "Scene/BattleScene/map/Map.h"
-#include "Scene/BattleScene/map/StageInformation.h"
+#include "Scene/BattleScene/Map/Map.h"
+#include "Scene/BattleScene/Map/StageInformation.h"
 #include <algorithm>
 
 bool MapCollider::IsCollidingWithMap(AabbCollider& aabb, Map* map,

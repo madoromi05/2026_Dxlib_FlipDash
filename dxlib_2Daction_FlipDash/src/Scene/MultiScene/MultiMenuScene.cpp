@@ -320,14 +320,14 @@ void MultiMenuScene::DrawWaitingRoom() const
 
 void MultiMenuScene::SetupNetworkCallbacks( NetworkContext& networkContext )
 {
-	networkContext.client->OnRoomConfig = [this]( RoomConfigData data )
+	networkContext.client->OnRoomConfig = [this]( const RoomConfigData& data )
 		{
 			m_allowedChars = data.chars;
 			m_roomIdLength = data.length;
 			m_roomId.assign( m_roomIdLength + 1, _T( '\0' ) );
 		};
 
-	networkContext.client->OnRoomState = [this, &networkContext]( RoomStateData data )
+	networkContext.client->OnRoomState = [this, &networkContext]( const RoomStateData& data )
 		{
 			m_roomState = data;
 			networkContext.roomId = data.roomId;
@@ -363,7 +363,7 @@ void MultiMenuScene::SetupNetworkCallbacks( NetworkContext& networkContext )
 			m_roomState.isGameStarted = true;
 		};
 
-	networkContext.client->OnError = [this, &networkContext]( std::string message )
+	networkContext.client->OnError = [this, &networkContext]( const std::string& message )
 		{
 			m_errorMessage = message;
 			networkContext.client->Disconnect();
@@ -374,7 +374,7 @@ void MultiMenuScene::SetupNetworkCallbacks( NetworkContext& networkContext )
 	networkContext.client->OnPong = []() {};
 }
 
-bool MultiMenuScene::IsInsideBtn( int mx, int my, int btnY ) const
+bool MultiMenuScene::IsInsideBtn( int mx, int my, int btnY )
 {
 	return mx >= kBtnX && mx <= kBtnX + kBtnW
 		&& my >= btnY && my <= btnY + kBtnH;
