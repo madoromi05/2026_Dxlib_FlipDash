@@ -444,5 +444,5 @@ dist/
 dxlib_2Daction_FlipDash/src/DxArchiveKey.h
 dxlib_2Daction_FlipDash/DxLib_VC/Tool/
 
-# 配布用 zip に入れる説明書（上の *.txt の例外）
-!tools/ReleaseReadMe.txt
+# 配布用 zip に入れるライセンス表記（上の *.txt の例外）
+!THIRD_PARTY_NOTICES.txt

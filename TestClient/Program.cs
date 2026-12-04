@@ -9,14 +9,13 @@ using System.Text.Json;
 // 使い方:
 //   1. GameServer を先に起動する
 //   2. このプログラムを起動し、メニューの指示に従う
+//   接続先は引数（ホスト [ポート]）か、作業フォルダの server_config.json で決める
+//   どちらも無ければ 127.0.0.1:11000 につなぐ
 // ========================================================
 
-const string kServerHost = "127.0.0.1";
-const int kServerPort = 11000;
-
-var endpoint = new IPEndPoint(IPAddress.Parse(kServerHost), kServerPort);
+var server = ServerAddress.Resolve(args);
 var udpClient = new UdpClient();
-udpClient.Connect(endpoint);
+udpClient.Connect(server.Host, server.Port);
 
 var cts = new CancellationTokenSource();
 string? roomId = null;
@@ -27,7 +26,7 @@ string? myId = null;
 _ = Task.Run(() => ReceiveLoop(udpClient, cts.Token));
 
 Console.WriteLine("=== テストクライアント ===");
-Console.WriteLine($"接続先: {kServerHost}:{kServerPort}");
+Console.WriteLine($"接続先: {server.Host}:{server.Port}");
 Console.WriteLine();
 
 while (true)

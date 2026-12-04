@@ -24,6 +24,7 @@ private:
 		InputRoomId,   // ゲスト：部屋ID入力中
 		Connecting,    // サーバーへ接続中
 		WaitingRoom,   // 待機室
+		ConnectFailed, // サーバーから返事が無かったことを知らせ、時間がたったらタイトルへ戻る
 	};
 
 	static constexpr int kRoleCount = 2;
@@ -48,12 +49,15 @@ private:
 	RoomStateData m_roomState;
 	std::string   m_errorMessage;
 
-	// 接続待ちタイマー。毎秒Pingを再送し、30秒で接続失敗とみなす。
+	// サーバーの返事を待っている秒数。ゲストは毎秒 Ping を再送する
+	// 部屋を作る・部屋の設定を受け取る・部屋に入る、のどれも 10 秒で返事が無ければ接続できなかったとみなす
 	float              m_connectingTimer = 0.0f;
 	float              m_pingRetryTimer = 0.0f;
+	float              m_connectFailedTimer = 0.0f;	// 接続できなかった知らせを出してからの秒数
 	float              m_deltaTime = 0.0f;
-	static constexpr float kConnectTimeoutSec = 30.0f;
+	static constexpr float kConnectTimeoutSec = 10.0f;
 	static constexpr float kPingRetryIntervalSec = 1.0f;
+	static constexpr float kConnectFailedShowSec = 3.0f;	// 知らせを読めるだけ出してからタイトルへ戻す
 
 	// Update中のみ有効なポインタ。コールバックからアクセスするために保持する。
 	NetworkContext* m_networkContext = nullptr;
@@ -63,10 +67,15 @@ private:
 	void UpdateSelectRole( const ScreenSizeManager& );
 	void UpdateInputRoomId();
 	void UpdateWaitingRoom();
+	void UpdateConnectFailed();
+
+	// 返事を待つ時間を進める。時間切れなら接続を切って知らせの画面へ移り、true を返す
+	bool TickConnectTimeout();
 
 	void DrawSelectRole()  const;
 	void DrawInputRoomId() const;
 	void DrawWaitingRoom() const;
+	void DrawConnectFailed() const;
 
 	// NetworkClient のコールバックを登録する。
 	void SetupNetworkCallbacks( NetworkContext& networkContext );

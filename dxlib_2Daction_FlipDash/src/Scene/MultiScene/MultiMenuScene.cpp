@@ -20,6 +20,7 @@ void MultiMenuScene::Initialize( const NetworkContext& /*networkContext*/ )
 	m_roomIdLength = 0;
 	m_connectingTimer = 0.0f;
 	m_pingRetryTimer = 0.0f;
+	m_connectFailedTimer = 0.0f;
 
 	m_bgmHandle = LoadSoundMem( SoundPath::BGM::kTitle );
 	if (m_bgmHandle != -1)
@@ -70,8 +71,9 @@ void MultiMenuScene::Update(
 	{
 	case State::SelectRole:    UpdateSelectRole( screenSizeManager ); break;
 	case State::InputRoomId:   UpdateInputRoomId();                   break;
-	case State::Connecting:    /* サーバー応答待ち */                 break;
+	case State::Connecting:    TickConnectTimeout();                  break;	// 返事が来れば OnRoomState が待機室へ移すので、ここでは時間切れだけを見る
 	case State::WaitingRoom:   UpdateWaitingRoom();                   break;
+	case State::ConnectFailed: UpdateConnectFailed();                 break;
 	}
 }
 
@@ -109,6 +111,7 @@ void MultiMenuScene::UpdateSelectRole( const ScreenSizeManager& screenSizeManage
 		// NetworkContext にクライアントを移譲してコールバックを登録する。
 		m_networkContext->client = std::move( client );
 		SetupNetworkCallbacks( *m_networkContext );
+		m_connectingTimer = 0.0f;
 
 		if (m_selectedIndex == kRoleHost)
 		{
@@ -123,7 +126,6 @@ void MultiMenuScene::UpdateSelectRole( const ScreenSizeManager& screenSizeManage
 			m_state = State::InputRoomId;
 			m_roomIdLen = 0;
 			m_roomId.clear();
-			m_connectingTimer = 0.0f;
 			m_pingRetryTimer = 0.0f;
 		}
 	}
@@ -138,18 +140,8 @@ void MultiMenuScene::UpdateInputRoomId()
 {
 	if (m_allowedChars.empty() || m_roomIdLength <= 0)
 	{
-		m_connectingTimer += m_deltaTime;
+		if (TickConnectTimeout()) { return; }
 		m_pingRetryTimer += m_deltaTime;
-
-		// 30秒経過で接続失敗とみなす。
-		if (m_connectingTimer >= kConnectTimeoutSec)
-		{
-			m_errorMessage = "サーバー接続に失敗しました。";
-			m_networkContext->client->Disconnect();
-			m_networkContext->client.reset();
-			m_state = State::SelectRole;
-			return;
-		}
 
 		// 1秒ごとにPingを再送する。
 		if (m_pingRetryTimer >= kPingRetryIntervalSec)
@@ -183,6 +175,7 @@ void MultiMenuScene::UpdateInputRoomId()
 		for (int i = 0; i < m_roomIdLen; ++i)
 			roomIdStr += static_cast< char >( m_roomId[i] );
 		m_networkContext->client->JoinRoom( roomIdStr, "Player" );
+		m_connectingTimer = 0.0f;	// 部屋の設定を受け取った後、部屋に入る返事も 10 秒待つ
 		m_state = State::Connecting;
 	}
 
@@ -213,6 +206,27 @@ void MultiMenuScene::UpdateWaitingRoom()
 	}
 }
 
+void MultiMenuScene::UpdateConnectFailed()
+{
+	m_connectFailedTimer += m_deltaTime;
+	if (m_connectFailedTimer >= kConnectFailedShowSec)
+	{
+		m_sceneChanger->ChangeScene( SceneType::Title );
+	}
+}
+
+bool MultiMenuScene::TickConnectTimeout()
+{
+	m_connectingTimer += m_deltaTime;
+	if (m_connectingTimer < kConnectTimeoutSec) { return false; }
+
+	m_networkContext->client->Disconnect();	// 遅れて届いた返事で待機室へ進まないよう、知らせを出す前に切る
+	m_networkContext->client.reset();
+	m_connectFailedTimer = 0.0f;
+	m_state = State::ConnectFailed;
+	return true;
+}
+
 // 描画
 
 void MultiMenuScene::Draw( const ScreenSizeManager& )
@@ -225,6 +239,7 @@ void MultiMenuScene::Draw( const ScreenSizeManager& )
 		break;
 	case State::InputRoomId: DrawInputRoomId(); break;
 	case State::WaitingRoom: DrawWaitingRoom(); break;
+	case State::ConnectFailed: DrawConnectFailed(); break;
 	}
 
 	if (!m_errorMessage.empty())
@@ -314,6 +329,18 @@ void MultiMenuScene::DrawWaitingRoom() const
 
 	DrawString( 200, 500, _T( "ENTER : Start Game (Host only)" ), hintColor );
 	DrawString( 200, 525, _T( "ESC : Back to Title" )					, hintColor );
+}
+
+void MultiMenuScene::DrawConnectFailed() const
+{
+	const int errorColor	= GetColor( 255, 80, 80 );
+	const int normalColor	= GetColor( 200, 200, 200 );
+	constexpr int kMessageX		= 180;
+	constexpr int kMessageY		= 300;
+	constexpr int kLineSpacing	= 40;
+
+	DrawString( kMessageX, kMessageY, _T( "サーバーに接続できませんでした。" ), errorColor );
+	DrawString( kMessageX, kMessageY + kLineSpacing, _T( "タイトルに戻ります。" ), normalColor );
 }
 
 // コールバック登録

@@ -51,6 +51,7 @@
     <ClCompile Include="Src\Scene\TitleScene.cpp" />
     <ClCompile Include="Src\ScreenSizeManager.cpp" />
     <ClCompile Include="Src\ResourceArchive.cpp" />
+    <ClCompile Include="Src\ResourceDirectory.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Src\Scene\BattleScene\Character\Enemy\EnemySynchronizer.h" />
@@ -94,6 +95,7 @@
     <ClInclude Include="Src\GameInfo.h" />
     <ClInclude Include="Src\ResourcePath.h" />
     <ClInclude Include="Src\ResourceArchive.h" />
+    <ClInclude Include="Src\ResourceDirectory.h" />
     <ClInclude Include="Src\Scene\MultiScene\MultiMenuScene.h" />
     <ClInclude Include="Src\Scene\SceneChanger.h" />
     <ClInclude Include="Src\Scene\TitleScene.h" />

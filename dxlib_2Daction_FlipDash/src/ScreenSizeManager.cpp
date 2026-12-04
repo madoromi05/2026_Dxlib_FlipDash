@@ -33,7 +33,6 @@ void ScreenSizeManager::SetupPreInit()
 
 bool ScreenSizeManager::SetupPostInit()
 {
-	SetCurrentDirectory( _T( "resource" ) );
 	m_virtualScreenHandle = MakeScreen( m_logicalWidth, m_logicalHeight, FALSE );
 	if (m_virtualScreenHandle == -1) return false;
 	SetDrawMode( DX_DRAWMODE_NEAREST );
